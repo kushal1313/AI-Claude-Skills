@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credit card dashboard</title>
+<meta name="claude:search" content="A personal credit card and expense dashboard in Indian rupees. It lists each credit card with its statement date, payment due date, bill amount, unbilled spend, limit use and spend milestones, and lets you log expenses, tag who used the card and what each spend was for, see which bill each expense lands on, and mark bills paid. Warm orange header with summary tiles on an off-white page, rounded white cards, large orange due-date numerals and red for overdue bills. Also known as a card bill tracker, due date reminder or spending log.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf9f5,#1f1e1d);--ink:light-dark(#141413,#f0eee6);--mute:light-dark(#6b6a65,#a8a69d);--soft:light-dark(#f0eee6,#2b2a27);--card:light-dark(#fff,#262624);--line:light-dark(#e6e2d8,#3a3935);--rule:light-dark(#c15f3c,#e3896a);--red:light-dark(#b42318,#ff6b5b);--g:light-dark(#c15f3c,#a84f30);--lime:#fff3ec;--btn:light-dark(#c15f3c,#e3896a);--btn-t:light-dark(#fff,#1f1e1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+h1,h2,h3{font-family:inherit;font-weight:600;line-height:1.15;margin:0;letter-spacing:-.015em}
+h2{font-size:clamp(20px,2.6vw,26px);margin:44px 0 16px;color:var(--rule)}
+.num,.kpi b,.due .day{font-variant-numeric:tabular-nums lining-nums}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;padding:0 18px;border:2px solid var(--btn);color:var(--btn);background:transparent;font-weight:600;cursor:pointer;border-radius:999px}
+button.pri{background:var(--btn);color:var(--btn-t)}button.red{border-color:var(--red);color:var(--red)}
+button.link{border:0;padding:0 6px;min-height:36px;text-decoration:underline;background:none}
+input,select{min-height:44px;padding:8px 12px;border:1.5px solid var(--line);background:var(--card);width:100%;border-radius:10px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+label{display:grid;gap:4px;font-size:14px;color:var(--mute);font-weight:600}
+.mute{color:var(--mute)}.red-t{color:var(--red)}.num{font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{background:var(--g);color:#fff;box-shadow:0 0 0 100vmax var(--g);clip-path:inset(0 -100vmax);padding:36px 0 30px}
+.brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#install{margin-left:auto;background:#fff;color:#c15f3c;border-color:#fff}
+.brand svg{flex:none;width:clamp(44px,6vw,56px);height:auto}
+.top h1{font-size:clamp(26px,4.2vw,38px);color:#fff}
+.brand p{margin:2px 0 0;font-size:14px;font-weight:500;color:#fbe1d5;letter-spacing:.01em}
+.lede{font-size:clamp(16px,1.9vw,19px);line-height:1.45;margin:18px 0 0;max-width:64ch;color:var(--lime)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:28px}
+.kpi{padding:16px 18px;background:rgb(255 255 255/.08);border:1px solid rgb(255 255 255/.16);border-radius:14px}
+.kpi b{display:block;font-size:clamp(22px,3vw,30px);font-weight:600;line-height:1.2;color:#fff;margin-bottom:2px}
+.kpi span{font-size:14px;color:#fbe1d5}
+#status{font-size:14px;margin-top:10px;color:var(--lime)}
+</style>
+<header class="wrap top">
+  <div class="brand">
+    <svg viewBox="0 0 56 56" role="img" aria-label="Card wallet logo"><rect width="56" height="56" rx="14" fill="#fff"/><rect x="10" y="15" width="30" height="21" rx="4" fill="none" stroke="#c15f3c" stroke-width="3"/><path d="M10 22h30" stroke="#c15f3c" stroke-width="3"/><circle cx="38" cy="37" r="10" fill="#c15f3c" stroke="#fff" stroke-width="2.5"/><path d="M34 32.5h8M34 35.5h8M35 32.5h1.6a2.6 2.6 0 0 1 0 5.2H35l5.5 5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div><h1>Credit card dashboard</h1><p>Cards · bills · spends</p></div>
+    <button id="install" hidden>Install as app</button>
+  </div>
+  <p class="lede" id="lede">Loading your cards…</p>
+  <div class="kpis">
+    <div class="kpi"><b id="k-due" class="num">—</b><span>Due in the next 15 days</span></div>
+    <div class="kpi"><b id="k-month" class="num">—</b><span id="k-month-l">Spent this month</span></div>
+    <div class="kpi"><b id="k-unbilled" class="num">—</b><span>Unbilled across cards</span></div>
+    <div class="kpi"><b id="k-util" class="num">—</b><span>Limit in use</span></div>
+  </div>
+  <p id="status" class="mute"></p>
+</header>
+
+<style>
+.dues{display:grid;gap:10px}
+.due{display:grid;grid-template-columns:5.2em minmax(0,1fr) auto;gap:6px 18px;align-items:center;padding:14px 18px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--rule);border-radius:14px}
+.due .day{font-size:clamp(32px,5vw,44px);font-weight:600;line-height:.95;text-align:right;color:var(--rule)}
+.due .day small{display:block;font-size:13px;font-weight:600;color:var(--mute);margin-top:6px}
+.due h3{font-size:18px}
+.due .meta{font-size:14px;color:var(--mute)}
+.due .amt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end}
+.due .amt input{width:9em}
+.due.over{border-left-color:var(--red)}.due.over .day,.due.over .st{color:var(--red)}
+.due.paid{opacity:.6;border-left-color:var(--line)}
+.st{font-weight:700}
+@media(max-width:640px){.due{grid-template-columns:4em minmax(0,1fr)}.due .amt{grid-column:1/-1;justify-content:flex-start}}
+</style>
+<section class="wrap" id="dues-sec">
+  <h2>Bills and due dates</h2>
+  <div class="dues" id="dues"></div>
+</section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--rule);border-radius:16px;padding:18px;display:grid;gap:10px;align-content:start;box-shadow:0 1px 2px rgb(0 40 30/.06)}
+.card header{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.card h3{font-size:18px}
+.card dl{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:0;font-size:15px}
+.card dt{color:var(--mute)}.card dd{margin:0;text-align:right;font-weight:700}
+.bar{height:10px;background:var(--soft);position:relative;border-radius:999px;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--rule);border-radius:999px}
+.bar.hot i{background:var(--red)}
+.small{font-size:14px}
+.cbtn{display:flex;flex-wrap:wrap;gap:8px}
+</style>
+<section class="wrap" id="cards-sec">
+  <h2>Your cards</h2>
+  <div class="cards" id="cards"></div>
+  <p><button id="add-card">Add a card</button></p>
+</section>
+
+<style>
+.add{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;align-items:end;background:var(--soft);padding:20px;border-radius:16px}
+#x-msg{font-size:14px;min-height:1.4em;margin:6px 0 0}
+</style>
+<section class="wrap" id="add-sec">
+  <h2>Log an expense</h2>
+  <form id="xform" class="add">
+    <label>Card<select id="x-card" required></select></label>
+    <label>Amount (₹)<input id="x-amt" type="number" inputmode="decimal" min="0" step="0.01" required></label>
+    <label>Date<input id="x-date" type="date" required></label>
+    <label>Merchant or note<input id="x-merch" type="text" maxlength="80" placeholder="Swiggy, Amazon, fuel…"></label>
+    <label>Category<select id="x-cat"></select></label>
+    <label>Used by<input id="x-who" list="people" maxlength="30" placeholder="Me"></label>
+    <label>What for<input id="x-why" maxlength="80" placeholder="Goa trip, office lunch…"></label>
+    <button class="pri" type="submit">Add expense</button>
+  </form>
+  <p id="x-msg" class="mute"></p>
+  <datalist id="people"></datalist>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:32px}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 6.5em;gap:10px;align-items:center;font-size:15px}
+.row .bar{height:16px}
+.row b{text-align:right}
+.two h3{font-size:18px;margin-bottom:12px}
+</style>
+<section class="wrap" id="spend-sec">
+  <h2 id="spend-h">Where the money went</h2>
+  <div class="two">
+    <div><h3>By category</h3><div class="rows" id="by-cat"></div></div>
+    <div><h3>By card</h3><div class="rows" id="by-card"></div></div>
+    <div><h3>By person</h3><div class="rows" id="by-who"></div></div>
+  </div>
+</section>
+
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+.filters label{width:min(100%,220px)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{border-bottom:2px solid var(--rule);font-size:14px;color:var(--rule)}
+td.r,th.r{text-align:right}
+.tag{font-size:12px;background:var(--soft);color:var(--rule);padding:1px 7px;border-radius:999px;white-space:nowrap}
+#tx input,#tx select{min-height:40px;padding:6px 8px}
+#tx td input{min-width:8em}
+tr.todo td:first-child{box-shadow:inset 4px 0 0 var(--red);padding-left:12px}
+#todo{margin:0 0 12px;font-weight:600}
+@media(min-width:601px){.txwrap{overflow-x:auto}}
+</style>
+<section class="wrap" id="tx-sec">
+  <h2>Transactions</h2>
+  <div class="filters">
+    <label>Card<select id="f-card"></select></label>
+    <label>Month (clear for all)<input id="f-month" type="month"></label>
+    <label>Show<select id="f-show"><option value="">All expenses</option><option value="todo">Needs tagging</option></select></label>
+  </div>
+  <p id="todo"></p>
+  <div class="txwrap"><table class="stack" id="tx"><thead><tr><th>Date</th><th>Card</th><th>Merchant</th><th>Used by</th><th>What for</th><th>Category</th><th class="r">Amount</th><th>Bill due</th><th></th></tr></thead><tbody></tbody></table></div>
+  <p id="tx-total" class="mute small"></p>
+</section>
+
+<style>
+dialog{border:0;border-top:6px solid var(--rule);border-radius:16px;padding:0;max-width:min(560px,94vw);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgb(0 0 0/.45)}
+dialog form{padding:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+dialog h3{grid-column:1/-1;font-size:24px}
+dialog .full{grid-column:1/-1}
+dialog .act{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+dialog fieldset{grid-column:1/-1;border:1px solid light-dark(#ccc,#444);padding:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+dialog legend{font-weight:700;padding:0 6px}
+footer{margin:56px 0 32px;padding-top:14px;border-top:1px solid var(--line);font-size:14px}
+</style>
+<dialog id="dlg">
+  <form id="cform" method="dialog">
+    <h3 id="c-title">Edit card</h3>
+    <label class="full">Card name<input id="c-name" required maxlength="40"></label>
+    <label>Bank<input id="c-bank" maxlength="30"></label>
+    <label>Last 4 digits<input id="c-last4" inputmode="numeric" maxlength="4" pattern="\d{4}" placeholder="Optional"></label>
+    <label>Credit limit (₹)<input id="c-limit" type="number" min="0" step="1"></label>
+    <label>Statement day (1–31)<input id="c-sday" type="number" min="1" max="31"></label>
+    <label>Payment due day (1–31)<input id="c-dday" type="number" min="1" max="31"></label>
+    <fieldset><legend>Spend milestone (optional)</legend>
+      <label>Target (₹)<input id="c-mt" type="number" min="0" step="1"></label>
+      <label>Year starts on<input id="c-ms" type="date"></label>
+      <label>Spent before tracking (₹)<input id="c-mb" type="number" min="0" step="1"></label>
+      <label>…as of date<input id="c-ma" type="date"></label>
+    </fieldset>
+    <label class="full">Notes<input id="c-notes" maxlength="140" placeholder="Fee waiver, reward rate…"></label>
+    <div class="act">
+      <button type="button" class="red" id="c-del">Delete card</button>
+      <span style="display:flex;gap:10px"><button type="button" id="c-cancel">Cancel</button><button class="pri" type="submit">Save</button></span>
+    </div>
+  </form>
+</dialog>
+
+<footer class="wrap mute">
+  Only you can open the data on this page. Store just the last 4 digits of a card, never the full number or CVV.
+</footer>
+
+<script>
+{
+const CATS=['Food & dining','Groceries','Shopping','Travel','Fuel','Bills & utilities','Rent','Entertainment','Health','Education','Business','Other'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=n=>'₹'+Math.round(n||0).toLocaleString('en-IN');
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const on=(y,m,day)=>{const n=new Date(y,m+1,0).getDate();return new Date(y,m,Math.min(day,n))};
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const nice=d=>d.getDate()+' '+MON[d.getMonth()];
+const dayDiff=(a,b)=>Math.round((b-a)/864e5);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+
+let db=null,cards=[],exps=[],stmts={},ready={c:0,e:0,s:0},editing=null,delArm=false,txLater=false;
+const needsTag=e=>!e.usedBy||!e.purpose;
+const nm=id=>(cards.find(c=>c.id===id)||{}).name||'Deleted card';
+const today=()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())};
+
+$('x-cat').innerHTML=CATS.map(c=>`<option>${esc(c)}</option>`).join('');
+$('x-date').value=ymd(today());
+
+function cycle(c){
+  const S=+c.statementDay,t=today();
+  if(!S)return null;
+  let last=on(t.getFullYear(),t.getMonth(),S);
+  if(last>t)last=on(t.getFullYear(),t.getMonth()-1,S);
+  const prev=on(last.getFullYear(),last.getMonth()-1,S);
+  const next=on(last.getFullYear(),last.getMonth()+1,S);
+  const D=+c.dueDay;
+  const due=D?(D>S?on(last.getFullYear(),last.getMonth(),D):on(last.getFullYear(),last.getMonth()+1,D)):new Date(last.getFullYear(),last.getMonth(),last.getDate()+20);
+  const L=ymd(last),P=ymd(prev),T=ymd(t);
+  const mine=exps.filter(e=>e.cardId===c.id);
+  const billed=mine.filter(e=>e.date>P&&e.date<=L).reduce((s,e)=>s+e.amount,0);
+  const unbilled=mine.filter(e=>e.date>L&&e.date<=T).reduce((s,e)=>s+e.amount,0);
+  const key=c.id+'__'+L, st=stmts[key]||{};
+  const amount=st.amount!=null?st.amount:billed;
+  const paid=!!st.paid;
+  return {last,prev,next,due,key,billed,unbilled,amount,paid,override:st.amount!=null,days:dayDiff(t,due)};
+}
+function unbilledNoCycle(c){
+  const m=ymd(today()).slice(0,7);
+  return exps.filter(e=>e.cardId===c.id&&e.date.startsWith(m)).reduce((s,e)=>s+e.amount,0);
+}
+function milestone(c){
+  const m=c.milestone;if(!m||!m.target)return null;
+  const start=m.start||'0000-00-00';
+  const s=parse(m.start||ymd(today()));const end=ymd(new Date(s.getFullYear()+1,s.getMonth(),s.getDate()));
+  const asOf=m.baselineAsOf||'0000-00-00';
+  const spent=(m.baseline||0)+exps.filter(e=>e.cardId===c.id&&e.date>=start&&e.date<end&&e.date>asOf).reduce((a,e)=>a+e.amount,0);
+  return {target:m.target,spent,end:parse(end)};
+}
+
+function render(){
+  if(!(ready.c&&ready.e&&ready.s))return;
+  cards.sort((a,b)=>(a.order??99)-(b.order??99)||a.name.localeCompare(b.name));
+  const t=today(),mKey=ymd(t).slice(0,7);
+  const info=cards.map(c=>({c,cy:cycle(c),ms:milestone(c)}));
+
+  // KPIs
+  let due15=0,unb=0,used=0,lim=0;
+  info.forEach(({c,cy})=>{
+    const ub=cy?cy.unbilled:unbilledNoCycle(c);unb+=ub;
+    const owed=cy&&!cy.paid?cy.amount:0;
+    if(cy&&!cy.paid&&cy.amount>0&&cy.days<=15)due15+=cy.amount;
+    if(c.limit){lim+=c.limit;used+=owed+ub}
+  });
+  const month=exps.filter(e=>e.date.startsWith(mKey)).reduce((s,e)=>s+e.amount,0);
+  $('k-due').textContent=inr(due15);
+  $('k-month').textContent=inr(month);
+  $('k-month-l').textContent='Spent in '+MON[t.getMonth()]+' so far';
+  $('k-unbilled').textContent=inr(unb);
+  $('k-util').textContent=lim?Math.round(used/lim*100)+'%':'Add limits';
+
+  // Lede
+  const open=info.filter(i=>i.cy&&!i.cy.paid&&i.cy.amount>0).sort((a,b)=>a.cy.due-b.cy.due);
+  const nodates=info.filter(i=>!i.cy).length;
+  let lede;
+  if(!cards.length)lede='No cards yet. Add your first card below.';
+  else if(open.length){const n=open[0];lede=(n.cy.days<0?`${n.c.name} is overdue by ${-n.cy.days} day${n.cy.days==-1?'':'s'}: ${inr(n.cy.amount)}.`:`Next bill: ${n.c.name}, ${inr(n.cy.amount)} on ${nice(n.cy.due)} (${n.cy.days===0?'today':n.cy.days+' days'}).`)+(open.length>1?` ${open.length} bills open in all.`:'')}
+  else lede='All current bills are paid.';
+  if(nodates)lede+=` ${nodates} card${nodates>1?'s need':' needs'} statement and due dates — tap Edit on ${nodates>1?'them':'it'}.`;
+  $('lede').textContent=lede;
+
+  // Dues
+  const rows=info.filter(i=>i.cy).sort((a,b)=>(a.cy.paid-b.cy.paid)||(a.cy.due-b.cy.due));
+  $('dues').innerHTML=rows.length?rows.map(({c,cy})=>{
+    const cls=cy.paid?'paid':(cy.amount>0&&cy.days<0?'over':'');
+    const st=cy.paid?'Paid':cy.amount<=0?'Nothing to pay':cy.days<0?`Overdue by ${-cy.days} d`:cy.days===0?'Due today':`${cy.days} days left`;
+    return `<div class="due ${cls}">
+      <div class="day num">${cy.due.getDate()}<small>${MON[cy.due.getMonth()]} ${cy.due.getFullYear()}</small></div>
+      <div><h3>${esc(c.name)}${c.last4?` <span class="mute small">··${esc(c.last4)}</span>`:''}</h3>
+        <div class="meta">Statement ${nice(cy.last)} · ${cy.override?'amount set by you':`${inr(cy.billed)} logged this cycle`} · next statement ${nice(cy.next)}</div>
+        <div class="st">${st}</div></div>
+      <div class="amt"><label class="small" style="display:flex;gap:6px;align-items:center">Bill ₹<input type="number" min="0" step="1" value="${Math.round(cy.amount)}" data-amt="${esc(cy.key)}" data-card="${esc(c.id)}" aria-label="Bill amount for ${esc(c.name)}"></label>
+        <button data-paid="${esc(cy.key)}" data-card="${esc(c.id)}" class="${cy.paid?'':'pri'}">${cy.paid?'Undo paid':'Mark paid'}</button></div>
+    </div>`}).join(''):'<p class="mute">Set a statement day and due day on a card to see its bill here.</p>';
+
+  // Cards
+  $('cards').innerHTML=info.map(({c,cy,ms})=>{
+    const ub=cy?cy.unbilled:unbilledNoCycle(c);
+    const owed=cy&&!cy.paid?cy.amount:0;
+    const u=c.limit?Math.min(100,(owed+ub)/c.limit*100):null;
+    const mp=ms?Math.min(100,ms.spent/ms.target*100):null;
+    return `<article class="card">
+      <header><h3>${esc(c.name)}</h3><span class="mute small">${c.last4?'··'+esc(c.last4):''}</span></header>
+      <div class="mute small">${esc(c.bank||'')}</div>
+      <dl class="num">
+        <dt>Due date</dt><dd>${cy?nice(cy.due)+(cy.paid?' · paid':''):'<span class="red-t">Not set</span>'}</dd>
+        <dt>Bill amount</dt><dd>${cy?inr(cy.amount):'—'}</dd>
+        <dt>${cy?'Unbilled since '+nice(cy.last):'Spent this month'}</dt><dd>${inr(ub)}</dd>
+        <dt>Credit limit</dt><dd>${c.limit?inr(c.limit):'—'}</dd>
+        ${c.limit?`<dt>Available</dt><dd>${inr(Math.max(0,c.limit-owed-ub))}</dd>`:''}
+      </dl>
+      ${u!=null?`<div><div class="bar ${u>30?'hot':''}"><i style="width:${u}%"></i></div><div class="small mute">${Math.round(u)}% of limit in use${u>30?' — above 30% can dent your credit score':''}</div></div>`:''}
+      ${ms?`<div><div class="small"><b>Milestone</b> ${inr(ms.spent)} of ${inr(ms.target)} · ${inr(Math.max(0,ms.target-ms.spent))} to go by ${nice(new Date(ms.end-864e5))} ${ms.end.getFullYear()}</div><div class="bar"><i style="width:${mp}%"></i></div></div>`:''}
+      ${c.notes?`<div class="small mute">${esc(c.notes)}</div>`:''}
+      <div class="cbtn"><button data-quick="${esc(c.id)}" class="pri">Add expense</button><button data-edit="${esc(c.id)}">Edit</button></div>
+    </article>`}).join('');
+
+  // Selects
+  const opts=cards.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
+  const xv=$('x-card').value,fv=$('f-card').value;
+  $('x-card').innerHTML=opts; if(xv)$('x-card').value=xv;
+  $('f-card').innerHTML='<option value="">All cards</option>'+opts; $('f-card').value=fv||'';
+
+  // Spend breakdown
+  const fm=$('f-month').value;
+  if(fm){const [fy,fmo]=fm.split('-').map(Number);$('spend-h').textContent='Where the money went in '+MON[fmo-1]+' '+fy}
+  else $('spend-h').textContent='Where the money went, all months';
+  const mx=fm?exps.filter(e=>e.date.startsWith(fm)):exps.slice();
+  const group=(arr,k)=>{const o={};arr.forEach(e=>{o[k(e)]=(o[k(e)]||0)+e.amount});return Object.entries(o).sort((a,b)=>b[1]-a[1])};
+  const bars=(g)=>{if(!g.length)return '<p class="mute">No expenses logged for this period.</p>';const max=g[0][1];return g.map(([k,v])=>`<div class="row"><span>${esc(k)}</span><div class="bar"><i style="width:${v/max*100}%"></i></div><b class="num">${inr(v)}</b></div>`).join('')};
+  $('by-cat').innerHTML=bars(group(mx,e=>e.category||'Other'));
+  $('by-card').innerHTML=bars(group(mx,e=>nm(e.cardId)));
+  $('by-who').innerHTML=bars(group(mx,e=>e.usedBy||'Not tagged yet'));
+  const ppl=[...new Set(['Me',...exps.map(e=>e.usedBy).filter(Boolean)])];
+  $('people').innerHTML=ppl.map(p=>`<option value="${esc(p)}">`).join('');
+  const todoN=exps.filter(needsTag).length;
+  $('todo').textContent=todoN?`${todoN} expense${todoN>1?'s':''} still need “Used by” or “What for”. Choose “Needs tagging” to see only those.`:'Every expense is tagged.';
+  $('todo').className=todoN?'red-t':'mute';
+  drawTx();
+}
+
+function billInfo(c,ds){
+  const S=+c.statementDay;if(!S)return null;
+  const d=parse(ds);let st=on(d.getFullYear(),d.getMonth(),S);
+  if(d>st)st=on(d.getFullYear(),d.getMonth()+1,S);
+  const D=+c.dueDay;
+  const due=D?(D>S?on(st.getFullYear(),st.getMonth(),D):on(st.getFullYear(),st.getMonth()+1,D)):new Date(st.getFullYear(),st.getMonth(),st.getDate()+20);
+  return {due,paid:!!(stmts[c.id+'__'+ymd(st)]||{}).paid};
+}
+function drawTx(){
+  if($('tx').contains(document.activeElement)){txLater=true;return}
+  txLater=false;
+  const fm=$('f-month').value,fc=$('f-card').value,todo=$('f-show').value==='todo';
+  const list=exps.filter(e=>(!fm||e.date.startsWith(fm))&&(!fc||e.cardId===fc)&&(!todo||needsTag(e))).sort((a,b)=>b.date.localeCompare(a.date)||(b.createdAt||0)-(a.createdAt||0));
+  const t=today();
+  $('tx').tBodies[0].innerHTML=list.length?list.map(e=>{
+    const c=cards.find(k=>k.id===e.cardId),b=c&&billInfo(c,e.date);
+    const due=!b?'<span class="mute">Set card dates</span>':b.paid?`${nice(b.due)} · <span class="mute">paid</span>`:b.due<t?`<span class="red-t">${nice(b.due)}</span>`:nice(b.due);
+    const cat=e.category||'Other';
+    return `<tr class="${needsTag(e)?'todo':''}"><td class="num">${nice(parse(e.date))}</td><td>${esc(nm(e.cardId))}</td><td>${esc(e.merchant||'')}${e.source==='gmail'?' <span class="tag">from email</span>':''}</td>
+      <td><input list="people" maxlength="30" value="${esc(e.usedBy||'')}" placeholder="Who?" data-id="${esc(e.id)}" data-f="usedBy" aria-label="Used by"></td>
+      <td><input maxlength="80" value="${esc(e.purpose||'')}" placeholder="What for?" data-id="${esc(e.id)}" data-f="purpose" aria-label="What for"></td>
+      <td><select data-id="${esc(e.id)}" data-f="category" aria-label="Category">${CATS.map(x=>`<option${x===cat?' selected':''}>${esc(x)}</option>`).join('')}</select></td>
+      <td class="r num"><b>${inr(e.amount)}</b></td><td class="num">${due}</td>
+      <td class="r"><button class="link" data-del="${esc(e.id)}">Delete</button></td></tr>`}).join(''):'<tr><td colspan="9" class="mute">Nothing here.</td></tr>';
+  $('tx-total').textContent=list.length?`${list.length} expense${list.length>1?'s':''}, ${inr(list.reduce((s,e)=>s+e.amount,0))} in all.`:'';
+}
+
+function msg(t){$('status').textContent=t}
+
+async function start(){
+  db=await claude.use('db');
+  if(!db){msg('Sign in to Claude to load and save your data.');$('lede').textContent='Your data could not be loaded here.';return}
+  const timer=setTimeout(()=>msg('Still loading… check your connection.'),10000);
+  const done=()=>{if(ready.c&&ready.e&&ready.s){clearTimeout(timer);msg('')}render()};
+  db.collection('cards').onSnapshot(s=>{cards=s.docs.map(d=>({id:d.id,...d.data()}));ready.c=1;done()},e=>msg('Could not load cards: '+e.message));
+  db.collection('expenses').onSnapshot(s=>{exps=s.docs.map(d=>{const x=d.data();return {id:d.id,...x,amount:+x.amount||0}});ready.e=1;done()},e=>msg('Could not load expenses: '+e.message));
+  db.collection('statements').onSnapshot(s=>{stmts={};s.docs.forEach(d=>stmts[d.id]=d.data());ready.s=1;done()},e=>msg('Could not load bills: '+e.message));
+}
+const save=(p,fn)=>fn.catch(e=>msg('Not saved: '+(e&&e.message||e)));
+
+// Expense form
+$('xform').addEventListener('submit',ev=>{
+  ev.preventDefault();if(!db)return;
+  const amt=parseFloat($('x-amt').value);if(!(amt>0)||!$('x-card').value)return;
+  const e={cardId:$('x-card').value,amount:Math.round(amt*100)/100,date:$('x-date').value,merchant:$('x-merch').value.trim(),category:$('x-cat').value,usedBy:$('x-who').value.trim()||'Me',purpose:$('x-why').value.trim(),source:'manual',createdAt:Date.now()};
+  save(0,db.doc('expenses/'+uid()).set(e)).then(()=>{$('x-msg').textContent=`Added ${inr(e.amount)} on ${nice(parse(e.date))}.`});
+  $('x-amt').value='';$('x-merch').value='';$('x-why').value='';$('x-amt').focus();
+});
+$('f-card').addEventListener('change',render);
+$('f-month').addEventListener('change',render);
+$('f-show').addEventListener('change',render);
+$('tx').addEventListener('focusout',()=>setTimeout(()=>{if(txLater&&!$('tx').contains(document.activeElement))drawTx()},0));
+document.addEventListener('change',ev=>{
+  const i=ev.target;if(!i.dataset||!i.dataset.f||!i.dataset.id||!db)return;
+  save(0,db.doc('expenses/'+i.dataset.id).update({[i.dataset.f]:i.value.trim()}));
+});
+
+// Delegated clicks
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(!b||!db)return;
+  if(b.dataset.del){
+    if(b.dataset.arm){save(0,db.doc('expenses/'+b.dataset.del).delete())}
+    else{b.dataset.arm=1;b.textContent='Tap to confirm';setTimeout(()=>{if(b.isConnected){delete b.dataset.arm;b.textContent='Delete'}},3000)}
+  }
+  if(b.dataset.paid){
+    const k=b.dataset.paid,cur=stmts[k]||{};
+    save(0,db.doc('statements/'+k).set({...cur,cardId:b.dataset.card,paid:!cur.paid,paidOn:!cur.paid?ymd(today()):null}));
+  }
+  if(b.dataset.quick){$('x-card').value=b.dataset.quick;$('add-sec').scrollIntoView({behavior:'smooth'});$('x-amt').focus({preventScroll:true})}
+  if(b.dataset.edit)openCard(cards.find(c=>c.id===b.dataset.edit));
+});
+document.addEventListener('change',ev=>{
+  const i=ev.target;if(!i.dataset||!i.dataset.amt||!db)return;
+  const k=i.dataset.amt,cur=stmts[k]||{},v=i.value===''?null:Math.max(0,+i.value);
+  save(0,db.doc('statements/'+k).set({...cur,cardId:i.dataset.card,amount:v,paid:!!cur.paid}));
+});
+
+// Card dialog
+const F=['name','bank','last4','limit','sday','dday','mt','ms','mb','ma','notes'];
+function openCard(c){
+  editing=c||null;delArm=false;
+  $('c-title').textContent=c?'Edit '+c.name:'Add a card';
+  $('c-del').hidden=!c;$('c-del').textContent='Delete card';
+  const m=(c&&c.milestone)||{};
+  const v={name:c?.name,bank:c?.bank,last4:c?.last4,limit:c?.limit,sday:c?.statementDay,dday:c?.dueDay,mt:m.target,ms:m.start,mb:m.baseline,ma:m.baselineAsOf,notes:c?.notes};
+  F.forEach(f=>$('c-'+f).value=v[f]??'');
+  $('dlg').showModal();
+}
+$('add-card').addEventListener('click',()=>openCard(null));
+$('c-cancel').addEventListener('click',()=>$('dlg').close());
+$('c-del').addEventListener('click',()=>{
+  if(!editing||!db)return;
+  if(!delArm){delArm=true;$('c-del').textContent='Tap again: delete card (expenses stay)';return}
+  save(0,db.doc('cards/'+editing.id).delete());$('dlg').close();
+});
+$('cform').addEventListener('submit',ev=>{
+  ev.preventDefault();if(!db)return;
+  const n=id=>{const x=$('c-'+id).value;return x===''?null:+x};
+  const l4=$('c-last4').value.replace(/\D/g,'').slice(-4);
+  const day=x=>x&&x>=1&&x<=31?Math.round(x):null;
+  const c={name:$('c-name').value.trim(),bank:$('c-bank').value.trim(),last4:l4,limit:n('limit'),statementDay:day(n('sday')),dueDay:day(n('dday')),notes:$('c-notes').value.trim(),
+    milestone:n('mt')?{target:n('mt'),start:$('c-ms').value||ymd(today()),baseline:n('mb')||0,baselineAsOf:$('c-ma').value||null}:null,
+    order:editing?.order??cards.length+1};
+  if(!c.name)return;
+  save(0,db.doc('cards/'+(editing?editing.id:uid())).set(c));
+  $('dlg').close();
+});
+
+start();
+(async()=>{
+  try{
+    const d=await claude.use('desktop');const ins=d&&d.install;if(!ins||d.fs)return;
+    const st=await ins.state(),b=$('install');
+    if(st==='available'){b.hidden=false;b.onclick=async()=>{try{await ins.request();b.textContent='Installed';b.disabled=true}catch(e){msg('Install was not completed.')}}}
+    else if(st==='installed'&&ins.open){b.hidden=false;b.textContent='Open the app';b.onclick=()=>ins.open()}
+  }catch(e){}
+})();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#xform input,#xform select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
