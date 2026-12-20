@@ -1,0 +1,10 @@
+[
+  {"id": "sample001", "internalDate": "1797680560000", "snippet": "Dear Customer, Greetings from YES BANK. INR 760.00 has been spent on your YES BANK Credit Card ending with 1111 at UPI_SAMPLE STORE on 19-12-2026 at 05:12:40 pm. Avl Bal INR 390842.22."},
+  {"id": "sample002", "internalDate": "1795183140000", "snippet": "INR243.22 spent at PAY*BOOKMYSHOW COM on RBL Bank credit card (2222) on 20-11-2026.AVL limit- INR183,058.85."},
+  {"id": "sample003", "internalDate": "1796455200000", "snippet": "Dear Cardholder, This is to inform you that, Rs.22999.00 spent on your SBI Credit Card ending 3333 at LOTMOBILESPVTLTD on 06/12/26. Trxn. not done by you?"},
+  {"id": "sample004", "internalDate": "1796451600000", "snippet": "Dear Customer, Your ICICI Bank Credit Card XX4444 has been used for a transaction of INR 606.50 on Dec 06, 2026 at 11:50:49. Info: AMAZON PAY IN GROCERY. The Available Credit Limit"},
+  {"id": "sample005", "internalDate": "1795930864000", "plaintextBody": "Dear Customer, We're writing to confirm that your HSBC Credit Card xx5555 was used for a transaction of INR 24075.00 at PYU*CLEARTRIPPVTLTD on 29/11/26. Available limit: INR 486925.00"},
+  {"id": "sample006", "internalDate": "1797766920000", "snippet": "Dear Customer, Greetings from HDFC Bank. We would like to inform you that Rs. 1880.44 has been debited from your HDFC Bank Credit Card ending 6666 towards GOODS AND SERVICES TAX on 20 Dec, 2026 at 17:12:00."},
+  {"id": "sample007", "internalDate": "1797766920000", "snippet": "Dear Card member, 232438 is your One-Time Password (OTP) for the online transaction for INR 243.22 at BOOKMYSHOW COM on your RBL Bank Credit Card ending 2222."},
+  {"id": "sample008", "internalDate": "1797766920000", "snippet": "INR 99.00 has been spent on your YES BANK Credit Card ending with 9999 at UPI_UNKNOWN on 01-12-2026 at 10:00:00 am."}
+]
