@@ -1,0 +1,71 @@
+{
+  "channel": "KnowledgeDuo",
+  "note": "Rename a character or change who they are here; scripts, voice and video all read this file. Keep one 'asker' on the left and one 'knower' on the right.",
+  "characters": {
+    "dasu": {
+      "name": "Dasu",
+      "role": "asker",
+      "side": "left",
+      "color": "#FF8A5B",
+      "skin": "#E3A478",
+      "hair": "#1B1B25",
+      "hairstyle": "sideswept",
+      "prop": "chai",
+      "voice": "Sadachbia",
+      "persona": "You are Dasu, a curious, slightly silly young Telugu guy asking his smart friend a doubt. Casual spoken Telugu mixed with everyday English, like friends chatting at a tea stall. Lively, a little dramatic, never shouting.",
+      "running_joke": "Every episode he worries about his chai once.",
+      "pitch_ceiling": 210,
+      "block_voice": "te-in-advisor-8",
+      "block_style": "curious, lively, friendly; relaxed everyday conversation",
+      "look": {
+        "style": "soft 3D toy figure: big round head, small body, smooth clay-like skin, rosy cheeks; face features are flat 2D shapes on the head",
+        "hair": "near-black with a blue tint, swept up and to his left in ridged strands; short sides",
+        "face": "large round dark-brown eyes with two white highlights, thick short dark brows, small nose bump",
+        "clothes": "orange short kurta with white collar and white button strip; dark navy trousers; dark shoes",
+        "approx_colours": {
+          "skin": "#DBA17F",
+          "hair": "#2A2630",
+          "kurta": "#E77544",
+          "trousers": "#080F1D"
+        },
+        "reference": "reference/dasu_ref.jpg"
+      }
+    },
+    "vidya": {
+      "name": "Vidya",
+      "role": "knower",
+      "side": "right",
+      "color": "#2FD9C4",
+      "skin": "#DDA06F",
+      "hair": "#2A1A14",
+      "hairstyle": "bun",
+      "glasses": true,
+      "prop": "tablet",
+      "voice": "Kore",
+      "persona": "You are Vidya, a sharp, friendly young Telugu woman who explains science to her friend. Casual spoken Telugu mixed with everyday English. Confident and warm, enjoys the reveal, never lectures.",
+      "pitch_ceiling": 330,
+      "block_voice": "te-in-training-6",
+      "block_style": "warm, friendly, confident; relaxed everyday conversation",
+      "look": {
+        "style": "same toy-figure build as Dasu, slightly taller",
+        "hair": "dark brown, side-parted fringe, round bun on top",
+        "face": "large round dark-brown eyes, round black glasses, small red bindi, gold stud earrings",
+        "clothes": "teal kurta with puffed short sleeves; cream-gold sash from her right shoulder across the body; gold bangles; maroon leggings; yellow shoes",
+        "approx_colours": {
+          "skin": "#D9A07C",
+          "hair": "#391F19",
+          "kurta": "#3AAA9A",
+          "sash": "#D9B77A"
+        },
+        "reference": "reference/vidya_ref.jpg"
+      }
+    }
+  },
+  "voice_engine": {
+    "engine": "block",
+    "model": "gemini-3.8-flash-tts",
+    "note": "One request for the whole script. block_voice ids are from Google's voice list (31 te-IN voices); 'voice' is the fallback for the old line-by-line model."
+  },
+  "look_lock": "Both characters keep the look recorded under 'look' and shown in reference/dasu_ref.jpg, vidya_ref.jpg and both_ref.jpg (frames from the episode 1 master). Build every episode's characters to match these pictures; the colours here are approximate, the pictures decide. Any change of look needs the user's yes.",
+  "voice_lock": "Every episode uses voice_engine.model and each character's block_voice and block_style exactly as written here. The script checker fails an episode that differs."
+}

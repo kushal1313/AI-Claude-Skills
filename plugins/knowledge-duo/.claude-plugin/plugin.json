@@ -1,0 +1,16 @@
+{
+  "name": "knowledge-duo",
+  "version": "1.0.5",
+  "description": "End-to-end production kit for the KnowledgeDuo channel (2D two-character 'What if?' and trending Shorts/Reels): topic finding, research, script, hook testing, Gemini voice, 2D video, independent review, publishing and tracking.",
+  "author": {
+    "name": "Kushal Varma"
+  },
+  "keywords": [
+    "youtube",
+    "instagram",
+    "telugu",
+    "shorts",
+    "tts",
+    "2d"
+  ]
+}

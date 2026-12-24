@@ -9,9 +9,19 @@ scripts and assets that teach Claude how to do a specific job well.
 |---|---|
 | [credit-card-dashboard](skills/credit-card-dashboard/) | Builds a private credit card and expense dashboard artifact in ₹: due dates, bills, limits, milestones, "who used it / what for" tagging, and import of spends from bank alert emails in Gmail. |
 
+## Plugins
+
+A plugin bundles several skills (and agents) that work together.
+
+| Plugin | What it does |
+|---|---|
+| [knowledge-duo](plugins/knowledge-duo/) | Runs a two-character explainer Shorts/Reels channel end to end: trending topics and "What if?" ideas, research with sources, script, hook testing, Gemini voice, 2D video, independent review, publishing and a tracker. Setup steps are in its README. |
+
 ## Repository layout
 
 ```
+plugins/
+└── <plugin-name>/     # .claude-plugin/plugin.json, skills/, agents/, README.md
 skills/
 └── <skill-name>/
     ├── SKILL.md       # Instructions Claude reads (name + description in the front matter)

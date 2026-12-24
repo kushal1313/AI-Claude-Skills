@@ -1,0 +1,292 @@
+{
+ "episode": "ep001_india_jump",
+ "format": "whatif",
+ "title": "India మొత్తం ఒకేసారి jump చేస్తే?",
+ "title_en": "What if all of India jumped at once?",
+ "gemini_voice": "Kore",
+ "hook_family": "impossible-question",
+ "sources": [
+  {
+   "claim": "50,000 people jumped at Reading Festival (BBC, 2012); sensors 1.5 km away read 0.6",
+   "url": "https://www.unilad.com/technology/space/experiment-results-of-everyone-jumping-on-earth-130398-20240712",
+   "date": "2024-07-12",
+   "status": "confirmed"
+  },
+  {
+   "claim": "Whole world jumping: at most about magnitude 4.8 if all landing energy became seismic waves; Earth moves far less than an atom's width",
+   "url": "https://www.scienceabc.com/pure-sciences/what-if-everyone-on-earth-jumped-at-the-same-time",
+   "date": "2026-12-17",
+   "status": "confirmed"
+  },
+  {
+   "claim": "India alone stays under 4.5: scaled from the whole-world figure by population (our own calculation, upper limit)",
+   "url": "",
+   "date": "2026-12-22",
+   "status": "our estimate"
+  }
+ ],
+ "lines": [
+  {
+   "id": "1",
+   "who": "dasu",
+   "voice": "Sadachbia",
+   "chapter": "the question",
+   "tag": "imagination",
+   "text": "India మొత్తం jump చేస్తే… భూకంపం వస్తుందా?",
+   "en": "If all of India jumps… will there be an earthquake?",
+   "hl": [
+    "jump",
+    "భూకంపం"
+   ],
+   "style": "wide-eyed, fast, like a crazy idea just hit him; tiny pause before the last two words; rising question",
+   "card": {
+    "type": "icon",
+    "icon": "crowd",
+    "label": "India మొత్తం… ఒకేసారి jump!",
+    "reveal": "start",
+    "cover": 1
+   },
+   "closes": "",
+   "opens": "Will there be an earthquake?"
+  },
+  {
+   "id": "2",
+   "who": "vidya",
+   "voice": "Kore",
+   "chapter": "the question",
+   "text": "వస్తుంది… కానీ నువ్వు అనుకున్నంత కాదు!",
+   "en": "Yes… but not as big as you think!",
+   "hl": [
+    "వస్తుంది"
+   ],
+   "style": "calm, amused, teasing a friend; clear pause after the first word; smile on the last word",
+   "card": {
+    "type": "icon",
+    "icon": "quake",
+    "label": "భూకంపం… కానీ ఎంత?"
+   },
+   "closes": "Will there be an earthquake?",
+   "opens": "How big?"
+  },
+  {
+   "id": "3",
+   "who": "dasu",
+   "voice": "Sadachbia",
+   "chapter": "the question",
+   "text": "అంటే ఎంత?",
+   "en": "Meaning how much?",
+   "hl": [
+    "ఎంత"
+   ],
+   "style": "quick, impatient, curious",
+   "closes": "",
+   "opens": ""
+  },
+  {
+   "id": "4",
+   "who": "vidya",
+   "voice": "Kore",
+   "chapter": "real experiment",
+   "tag": "real",
+   "text": "England లో యాభై వేల మంది నిజంగానే jump చేసి చూశారు.",
+   "en": "In England, fifty thousand people really tried it.",
+   "hl": [
+    "నిజంగానే"
+   ],
+   "style": "storyteller sharing a surprising true fact; steady pace; stress 'nijamgaane'",
+   "card": {
+    "type": "big",
+    "big": "50,000",
+    "label": "England · 2012 · నిజంగా jump చేశారు",
+    "reveal": "start"
+   },
+   "closes": "",
+   "opens": "What happened?"
+  },
+  {
+   "id": "5",
+   "who": "dasu",
+   "voice": "Sadachbia",
+   "chapter": "real experiment",
+   "text": "నిజంగానా? ఏమైంది?",
+   "en": "Really? What happened?",
+   "hl": [
+    "ఏమైంది"
+   ],
+   "style": "shocked, leaning in, two quick questions",
+   "closes": "",
+   "opens": ""
+  },
+  {
+   "id": "6",
+   "who": "vidya",
+   "voice": "Kore",
+   "chapter": "real experiment",
+   "tag": "real",
+   "text": "Zero point six… మనిషికి తెలిసేంత కూడా కాదు!",
+   "en": "Zero point six… too small for a person to even feel!",
+   "hl": [
+    "Zero",
+    "point",
+    "six"
+   ],
+   "style": "say 'Zero point six' in clear English, flat and deadpan; pause; then laugh lightly through the rest",
+   "card": {
+    "type": "big",
+    "big": "0.6",
+    "label": "మనిషికి తెలియనంత చిన్నది",
+    "reveal": "start"
+   },
+   "closes": "What happened?",
+   "opens": "What about all of India?"
+  },
+  {
+   "id": "7",
+   "who": "dasu",
+   "voice": "Sadachbia",
+   "chapter": "all of India",
+   "text": "అది యాభై వేల మందే కదా… నూట నలభై కోట్ల మంది అయితే?",
+   "en": "That was only fifty thousand… what about 140 crore people?",
+   "hl": [
+    "నూట",
+    "నలభై",
+    "కోట్ల"
+   ],
+   "style": "arguing back, confident he has found the catch; pause; big build on the number",
+   "card": {
+    "type": "versus",
+    "left": {
+     "big": "50,000",
+     "label": "England"
+    },
+    "right": {
+     "big": "140 Cr+",
+     "label": "India"
+    },
+    "label": "England కాదు… India మొత్తం!"
+   },
+   "closes": "",
+   "opens": ""
+  },
+  {
+   "id": "8",
+   "who": "vidya",
+   "voice": "Kore",
+   "chapter": "all of India",
+   "tag": "real",
+   "text": "నాలుగున్నర కూడా దాటదు… కానీ అసలు danger అది కాదు!",
+   "en": "It won't even cross 4.5… but that's not the real danger!",
+   "hl": [
+    "danger"
+   ],
+   "style": "matter-of-fact on the number; pause; then lower, mysterious voice on the second half",
+   "card": {
+    "type": "big",
+    "big": "4.5",
+    "label": "దాటదు · maximum estimate",
+    "reveal": "start"
+   },
+   "closes": "What about all of India?",
+   "opens": "What is the real danger?"
+  },
+  {
+   "id": "9",
+   "who": "dasu",
+   "voice": "Sadachbia",
+   "chapter": "the real danger",
+   "text": "మరి ఏంటి danger?",
+   "en": "Then what is the danger?",
+   "hl": [
+    "danger"
+   ],
+   "style": "nervous, a little scared, quick",
+   "card": {
+    "type": "icon",
+    "icon": "question",
+    "label": "అసలు danger ఏంటి?",
+    "reveal": "start"
+   },
+   "closes": "",
+   "opens": ""
+  },
+  {
+   "id": "10",
+   "who": "vidya",
+   "voice": "Kore",
+   "chapter": "the real danger",
+   "tag": "imagination",
+   "text": "Jump అయ్యాక… నూట నలభై కోట్ల మంది ఒకేసారి ఇంటికి బయల్దేరతారు!",
+   "en": "After the jump… 140 crore people head home at the same time!",
+   "hl": [
+    "ఒకేసారి",
+    "ఇంటికి"
+   ],
+   "style": "slow build like a punchline; pause after the first two words; grin on 'intiki bayalderataaru'",
+   "card": {
+    "type": "icon",
+    "icon": "jam",
+    "label": "అందరూ ఒకేసారి ఇంటికి!"
+   },
+   "closes": "What is the real danger?",
+   "opens": ""
+  },
+  {
+   "id": "11",
+   "who": "dasu",
+   "voice": "Sadachbia",
+   "chapter": "the real danger",
+   "text": "అయ్యో… నా chai చల్లారిపోతుంది!",
+   "en": "Oh no… my chai will go cold!",
+   "hl": [
+    "chai"
+   ],
+   "style": "genuinely worried about the wrong thing; long 'ayyo'; comic",
+   "card": {
+    "type": "icon",
+    "icon": "chai",
+    "label": "Traffic లో… chai చల్లారిపోతుంది!"
+   },
+   "closes": "",
+   "opens": ""
+  },
+  {
+   "id": "12",
+   "who": "vidya",
+   "voice": "Kore",
+   "chapter": "your turn",
+   "text": "మీరైతే ముందు ఎటు పరిగెడతారు?",
+   "en": "Which way would you run first?",
+   "hl": [
+    "మీరైతే"
+   ],
+   "style": "turning to the viewer, playful, inviting an answer; clear rising question",
+   "card": {
+    "type": "icon",
+    "icon": "question",
+    "label": "మీ answer comment చేయండి!",
+    "reveal": "start"
+   },
+   "closes": "",
+   "opens": "viewer answers in comments"
+  }
+ ],
+ "variants": {
+  "B": {
+   "hook_family": "direct-you",
+   "title": "మనమంతా ఒకేసారి jump చేస్తే?",
+   "title_en": "What if we all jumped at once?",
+   "lines": {
+    "1": {
+     "voice_id": "1b",
+     "text": "మీరు, నేను, India మొత్తం… ఒకేసారి jump చేస్తే భూకంపమేనా?",
+     "en": "You, me, all of India… if we jump together, is it an earthquake?",
+     "hl": [
+      "jump",
+      "భూకంపమేనా"
+     ],
+     "style": "counting on fingers, building up; pause; then a fast excited question"
+    }
+   }
+  }
+ }
+}
