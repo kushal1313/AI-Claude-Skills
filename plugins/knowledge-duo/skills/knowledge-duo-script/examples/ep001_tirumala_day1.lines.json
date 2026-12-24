@@ -1,0 +1,399 @@
+{
+ "episode": "ep001_tirumala_day1",
+ "engine": "block",
+ "model": "gemini-3.8-flash-tts",
+ "speakers": {
+  "dasu": "te-in-advisor-8",
+  "vidya": "te-in-training-6"
+ },
+ "styles": {
+  "dasu": "curious, lively, friendly; relaxed everyday conversation",
+  "vidya": "warm, friendly, confident; relaxed everyday conversation"
+ },
+ "format": "trending",
+ "title": "వైకుంఠ ఏకాదశి: తిరుమల Day 1 లెక్కలు",
+ "title_en": "Tirumala on Vaikunta Ekadasi: Day 1 in numbers",
+ "board": [
+  "TTD OFFICIAL",
+  "NEWS REPORTS"
+ ],
+ "gemini_voice": "Kore",
+ "hook_family": "question-list",
+ "sources": [
+  {
+   "claim": "20.12.2026: 79,070 pilgrims had darshan; tonsures 21,653; hundi kanukalu 2.92 Cr; laddu sale 4.41 Lac; annaprasadam 2.36 Lac",
+   "url": "https://news.tirumala.org/total-pilgrims-who-had-darshan-on-20-12-2026-79070/",
+   "date": "2026-12-21",
+   "status": "confirmed (TTD official)"
+  },
+  {
+   "claim": "About 33 lakh devotees registered for 20 and 21 December; 1.59 lakh selected; Vaikunta Dwara Darshan runs ten days, 20 to 29 December 2026",
+   "url": "https://hyderabadmail.com/ttd-vaikunta-dwara-darshan-tirumala-december-2026/",
+   "date": "2026-12-19",
+   "status": "reported"
+  },
+  {
+   "claim": "Same registration and selection figures; ten days, 20 to 29 December",
+   "url": "https://web.matrixnews.in/news/rxkeozsu6mwgm/tirumala-prepares-for-10-days-of-vaikunta-dwara-darshan",
+   "date": "2026-12-18",
+   "status": "reported"
+  }
+ ],
+ "lines": [
+  {
+   "id": "1",
+   "who": "dasu",
+   "speaker": "dasu",
+   "text": "2026 వైకుంఠ ఏకాదశి రోజు తిరుమలలో… ఎంతమంది దర్శించుకున్నారు? ఎన్ని లడ్డూ ప్రసాదాలు అయిపోయాయి? ఎంతమంది మన అన్నప్రసాదాన్ని వినియోగించుకున్నారు? హుండీలో కానుకలు ఎంత వేశారు?",
+   "en": "Tirumala, Vaikunta Ekadasi 2026… Darshan? Laddus? Annaprasadam? Hundi? How many?",
+   "hl": [
+    "ఎంతమంది",
+    "ఎన్ని",
+    "ఎంత"
+   ],
+   "chapter": "questions",
+   "emo": {
+    "dasu": "curious",
+    "vidya": "happy"
+   },
+   "card": {
+    "type": "quad",
+    "reveal": "start",
+    "cover": 1,
+    "items": [
+     {
+      "icon": "crowd",
+      "label": "దర్శనం"
+     },
+     {
+      "icon": "laddu",
+      "label": "లడ్డూలు"
+     },
+     {
+      "icon": "meal",
+      "label": "అన్నప్రసాదం"
+     },
+     {
+      "icon": "hundi_icon",
+      "label": "హుండీ"
+     }
+    ],
+    "label": "తిరుమల · వైకుంఠ ఏకాదశి 2026"
+   },
+   "closes": "",
+   "opens": "What are the four numbers?",
+   "style": "curious",
+   "say": "twenty twenty-six వైకుంఠ ఏకాదశి రోజు తిరుమలలో… ఎంతమంది దర్శించుకున్నారు? ఎన్ని లడ్డూ ప్రసాదాలు అయిపోయాయి? ఎంతమంది మన అన్నప్రసాదాన్ని వినియోగించుకున్నారు? హుండీలో కానుకలు ఎంత వేశారు?"
+  },
+  {
+   "id": "2",
+   "who": "vidya",
+   "speaker": "vidya",
+   "text": "రండి తెలుసుకుందాం ఈ video లో! ఇలాంటి videos మీరు miss కాకూడదు అంటే follow, subscribe చేయండి! ముందు ఇది విను… ముప్పై మూడు లక్షల మంది register చేశారు!",
+   "en": "Let's find out! Follow so you don't miss these… 33 lakh people registered!",
+   "hl": [
+    "follow",
+    "subscribe",
+    "ముప్పై",
+    "మూడు",
+    "లక్షల"
+   ],
+   "chapter": "registered",
+   "tag": "unconfirmed",
+   "emo": {
+    "dasu": "happy",
+    "vidya": "happy"
+   },
+   "act": {
+    "vidya": "point_up"
+   },
+   "card": {
+    "type": "big",
+    "big": "33 లక్షలు",
+    "label": "registered · news reports"
+   },
+   "closes": "",
+   "opens": "How many of them got darshan?",
+   "style": "confident"
+  },
+  {
+   "id": "3",
+   "who": "dasu",
+   "speaker": "dasu",
+   "text": "ముప్పై మూడు లక్షలా? మరి దర్శనం ఎంతమందికి?",
+   "en": "33 lakh? Then how many got darshan?",
+   "hl": [
+    "దర్శనం",
+    "ఎంతమందికి"
+   ],
+   "chapter": "darshan",
+   "emo": {
+    "dasu": "shock",
+    "vidya": "happy"
+   },
+   "act": {
+    "dasu": "hands_up"
+   },
+   "closes": "",
+   "opens": "How many had darshan?",
+   "style": "amazed"
+  },
+  {
+   "id": "4",
+   "who": "vidya",
+   "speaker": "vidya",
+   "text": "మొదటి రోజు… డెబ్బై తొమ్మిది వేల డెబ్బై మందికి!",
+   "en": "On the first day… 79,070 people!",
+   "hl": [
+    "డెబ్బై",
+    "తొమ్మిది",
+    "వేల"
+   ],
+   "chapter": "darshan",
+   "tag": "confirmed",
+   "emo": {
+    "dasu": "happy",
+    "vidya": "proud"
+   },
+   "act": {
+    "dasu": "namaste"
+   },
+   "card": {
+    "type": "scene",
+    "scene": "temple_front",
+    "big": "79,070",
+    "label": "దర్శనం · TTD official"
+   },
+   "closes": "How many had darshan?",
+   "opens": "",
+   "style": "proud"
+  },
+  {
+   "id": "5",
+   "who": "dasu",
+   "voice": "Sadachbia",
+   "chapter": "laddus",
+   "text": "అంతమందికి లడ్డూలు సరిపోయాయా?",
+   "en": "Were there enough laddus for that many?",
+   "hl": [
+    "లడ్డూలు"
+   ],
+   "style": "the practical worry of someone who loves laddus; warm, a little funny",
+   "card": {
+    "type": "scene",
+    "scene": "laddu_kitchen",
+    "label": "లడ్డూలు సరిపోయాయా?",
+    "reveal": "start"
+   },
+   "closes": "",
+   "opens": "Were there enough laddus?",
+   "emo": {
+    "dasu": "worry",
+    "vidya": "happy"
+   },
+   "speaker": "dasu"
+  },
+  {
+   "id": "6",
+   "who": "vidya",
+   "voice": "Kore",
+   "chapter": "laddus",
+   "tag": "confirmed",
+   "text": "ఒక్క రోజులో… నాలుగు లక్షల నలభై ఒక్క వేల లడ్డూలు!",
+   "en": "In one day… 4.41 lakh laddus!",
+   "hl": [
+    "నాలుగు",
+    "లక్షల"
+   ],
+   "style": "enjoying the reveal; pause after 'rojulo'; big, happy number",
+   "card": {
+    "type": "scene",
+    "scene": "laddu_counter",
+    "big": "4.41 లక్షలు",
+    "label": "లడ్డూలు · ఒక్క రోజులో"
+   },
+   "closes": "Were there enough laddus?",
+   "opens": "",
+   "emo": {
+    "dasu": "shock",
+    "vidya": "proud"
+   },
+   "speaker": "vidya"
+  },
+  {
+   "id": "7",
+   "who": "dasu",
+   "voice": "Sadachbia",
+   "chapter": "annaprasadam",
+   "text": "అన్ని లడ్డూలా! నా చాయ్ తో ఒక్కటి చాలు… మరి భోజనం?",
+   "en": "That many laddus! One is enough with my chai… and food?",
+   "hl": [
+    "భోజనం"
+   ],
+   "style": "amazed, then a small joke about himself, pause, then a sincere question",
+   "closes": "",
+   "opens": "How many were fed?",
+   "emo": {
+    "dasu": "laugh",
+    "vidya": "laugh"
+   },
+   "speaker": "dasu"
+  },
+  {
+   "id": "8",
+   "who": "vidya",
+   "voice": "Kore",
+   "chapter": "annaprasadam",
+   "tag": "confirmed",
+   "text": "అన్నప్రసాదం… రెండు లక్షల ముప్పై ఆరు వేలు!",
+   "en": "Annaprasadam… 2 lakh 36 thousand!",
+   "hl": [
+    "రెండు",
+    "లక్షల"
+   ],
+   "style": "warm and proud, this is free food for pilgrims; pause after 'annaprasadam'; clear number",
+   "card": {
+    "type": "scene",
+    "scene": "annaprasadam",
+    "big": "2.36 లక్షలు",
+    "label": "అన్నప్రసాదం · ఒక్క రోజులో"
+   },
+   "closes": "How many were fed?",
+   "opens": "",
+   "emo": {
+    "dasu": "happy",
+    "vidya": "proud"
+   },
+   "speaker": "vidya"
+  },
+  {
+   "id": "9",
+   "who": "dasu",
+   "voice": "Sadachbia",
+   "chapter": "hundi",
+   "text": "మరి హుండీ?",
+   "en": "And the hundi?",
+   "hl": [
+    "హుండీ"
+   ],
+   "style": "short, curious, respectful",
+   "closes": "",
+   "opens": "How much came in the hundi?",
+   "emo": {
+    "dasu": "think",
+    "vidya": "happy"
+   },
+   "speaker": "dasu"
+  },
+  {
+   "id": "10",
+   "who": "vidya",
+   "voice": "Kore",
+   "chapter": "hundi",
+   "tag": "confirmed",
+   "text": "ఒక్క రోజులో… రెండు కోట్ల తొంభై రెండు లక్షల రూపాయలు!",
+   "en": "In one day… 2 crore 92 lakh rupees!",
+   "hl": [
+    "రెండు",
+    "కోట్ల"
+   ],
+   "style": "respectful and impressed, not excited about money; pause after 'rojulo'; slow, clear number",
+   "card": {
+    "type": "scene",
+    "scene": "hundi",
+    "big": "2.92 కోట్లు",
+    "label": "హుండీ కానుకలు (రూపాయలు)"
+   },
+   "closes": "How much came in the hundi?",
+   "opens": "",
+   "emo": {
+    "dasu": "shock",
+    "vidya": "proud"
+   },
+   "speaker": "vidya"
+  },
+  {
+   "id": "11",
+   "who": "dasu",
+   "voice": "Kore",
+   "chapter": "hundi",
+   "text": "ఇది మొదటి రోజు లెక్క మాత్రమే… దర్శనం మొత్తం పది రోజులు!",
+   "en": "And that is only the first day… the darshan runs for ten days!",
+   "hl": [
+    "పది",
+    "రోజులు"
+   ],
+   "style": "realising the twist, amazed",
+   "card": {
+    "type": "big",
+    "big": "Day 1 / 10",
+    "label": "వైకుంఠ ద్వార దర్శనం · Dec 20 – 29"
+   },
+   "closes": "",
+   "opens": "What will ten days add up to?",
+   "emo": {
+    "dasu": "happy",
+    "vidya": "proud"
+   },
+   "speaker": "dasu",
+   "tag": "confirmed"
+  },
+  {
+   "id": "12",
+   "who": "vidya",
+   "speaker": "vidya",
+   "text": "మీరు ఈసారి దర్శనానికి వెళ్తున్నారా?",
+   "en": "Are you going for darshan this time?",
+   "hl": [
+    "దర్శనానికి"
+   ],
+   "chapter": "your turn",
+   "emo": {
+    "dasu": "happy",
+    "vidya": "happy"
+   },
+   "act": {
+    "dasu": "namaste"
+   },
+   "card": {
+    "type": "icon",
+    "icon": "question",
+    "label": "మీ answer comment చేయండి!",
+    "reveal": "start"
+   },
+   "closes": "What are the four numbers?",
+   "opens": "viewer answers in comments",
+   "style": "warm"
+  }
+ ],
+ "variants": {
+  "ig": {
+   "lines": {
+    "2": {
+     "text": "రండి తెలుసుకుందాం ఈ video లో! ఇలాంటి videos మీరు miss కాకూడదు అంటే follow చేయండి! ముందు ఇది విను… ముప్పై మూడు లక్షల మంది register చేశారు!",
+     "en": "Let's find out! Follow so you don't miss these… 33 lakh people registered!",
+     "hl": [
+      "follow",
+      "ముప్పై",
+      "మూడు",
+      "లక్షల"
+     ]
+    }
+   }
+  },
+  "yt": {
+   "lines": {
+    "2": {
+     "text": "రండి తెలుసుకుందాం ఈ video లో! ఇలాంటి videos మీరు miss కాకూడదు అంటే subscribe చేయండి! ముందు ఇది విను… ముప్పై మూడు లక్షల మంది register చేశారు!",
+     "en": "Let's find out! Subscribe so you don't miss these… 33 lakh people registered!",
+     "hl": [
+      "subscribe",
+      "ముప్పై",
+      "మూడు",
+      "లక్షల"
+     ]
+    }
+   }
+  }
+ }
+}
